@@ -1,5 +1,6 @@
 package com.isengard.laboratoriounidad8
 
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
 import androidx.activity.enableEdgeToEdge
@@ -29,6 +30,7 @@ class MainActivity : AppCompatActivity() {
             )
             supportFragmentManager.beginTransaction()
                 .replace(R.id.fragmentContainer, gandalfInicial)
+                .setReorderingAllowed(true)
                 .commit()
         }
 
@@ -55,12 +57,18 @@ class MainActivity : AppCompatActivity() {
                 "\"Las sombras crecen en el Este; los elfos marcharán junto a los hombres.\""
             )
         }
+
+        findViewById<Button>(R.id.btnIrAtlas).setOnClickListener {
+            val intent = Intent(this, AtlasActivity::class.java)
+            startActivity(intent)
+        }
     }
 
     private fun cargarConsejo(heroe: String, linaje: String, mensaje: String) {
         val fragment = ConsejoFragment.newInstance(heroe, linaje, mensaje)
         supportFragmentManager.beginTransaction()
             .replace(R.id.fragmentContainer, fragment)
+            .setReorderingAllowed(true)
             .addToBackStack(null)
             .commit()
     }
